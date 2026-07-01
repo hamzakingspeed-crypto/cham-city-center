@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cham City Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F3ECDC;
+    --paper:#FBF8F1;
+    --ink:#241F16;
+    --ink-soft:#5B5342;
+    --deep:#1E3A34;
+    --deep-soft:#2C4B44;
+    --clay:#C1602E;
+    --clay-soft:#E4A379;
+    --brass:#AD8A4E;
+    --line:#DCD2B8;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.06em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:12px;
+    color:var(--clay);
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- Arch / mashrabiya motif (signature element) ---------- */
+  .arch-row{
+    display:flex;
+    width:100%;
+    height:26px;
+    overflow:hidden;
+  }
+  .arch-row svg{display:block;height:100%;width:100%;}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(243,236,220,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .brand .name{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .brand .sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.22em;
+    color:var(--clay);
+    margin-top:4px;
+  }
+  nav.links{
+    display:flex;
+    gap:34px;
+    font-size:14px;
+    font-weight:500;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:3px;
+    transition:color .15s, border-color .15s;
+  }
+  nav.links a:hover{color:var(--ink);border-color:var(--clay);}
+  .btn-directions{
+    background:var(--deep);
+    color:var(--paper);
+    border:none;
+    padding:11px 20px;
+    font-size:13px;
+    font-weight:600;
+    border-radius:var(--radius);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .btn-directions:hover{background:var(--clay);}
+  .nav-toggle{display:none;background:none;border:none;font-size:26px;color:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:76px 0 0;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(42px,5.6vw,68px);
+    line-height:1.02;
+    margin:16px 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--clay);
+  }
+  .hero p.lede{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:44ch;
+    margin-bottom:30px;
+  }
+  .status-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:34px;
+    font-size:14px;
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#4E7C63;
+    box-shadow:0 0 0 3px rgba(78,124,99,0.18);
+  }
+  .status-dot.closed{background:#B24C3C;box-shadow:0 0 0 3px rgba(178,76,60,0.18);}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--clay);
+    color:var(--paper);
+    border:none;
+    padding:14px 26px;
+    font-size:14px;
+    font-weight:600;
+    border-radius:var(--radius);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .btn-primary:hover{background:#A54F23;}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--ink);
+    padding:14px 26px;
+    font-size:14px;
+    font-weight:600;
+    border-radius:var(--radius);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .btn-ghost:hover{border-color:var(--clay);color:var(--clay);}
+
+  /* hero visual: arch panel with geometric star pattern */
+  .arch-visual{
+    position:relative;
+    aspect-ratio:3/4;
+    background:linear-gradient(160deg,var(--deep) 0%,var(--deep-soft) 100%);
+    clip-path: path('M0,420 L0,140 C0,55 90,0 175,0 C260,0 350,55 350,140 L350,420 Z');
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .arch-visual svg.pattern{position:absolute;inset:0;width:100%;height:100%;opacity:0.5;}
+  .arch-visual .caption{
+    position:relative;
+    z-index:2;
+    padding:26px 28px;
+    color:var(--sand);
+    width:100%;
+    background:linear-gradient(0deg,rgba(30,58,52,0.9),rgba(30,58,52,0));
+  }
+  .arch-visual .caption .num{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    font-weight:600;
+  }
+  .arch-visual .caption .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--clay-soft);
+    margin-top:2px;
+  }
+
+  .facts-strip{
+    margin-top:64px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:38px;
+  }
+  .fact{display:flex;align-items:baseline;gap:8px;}
+  .fact .n{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--deep);}
+  .fact .l{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* ---------- Category ribbon ---------- */
+  .ribbon-section{padding:64px 0 10px;}
+  .ribbon-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;flex-wrap:wrap;gap:10px;}
+  .ribbon-head h2{font-size:28px;}
+  .ribbon{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    scrollbar-width:none;
+  }
+  .ribbon::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:12px 18px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--clay);}
+  .chip:hover{border-color:var(--clay);}
+
+  /* ---------- Directory ---------- */
+  .directory{padding:74px 0;}
+  .directory-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .directory-head h2{font-size:30px;}
+  .directory-sub{color:var(--ink-soft);font-size:15px;margin-top:8px;max-width:52ch;}
+  .directory-controls{
+    display:flex;
+    gap:14px;
+    margin:32px 0 26px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .search-box{
+    position:relative;
+    flex:1 1 260px;
+  }
+  .search-box input{
+    width:100%;
+    padding:13px 16px 13px 40px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:var(--radius);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .search-box input:focus{outline:2px solid var(--clay);outline-offset:1px;}
+  .search-box::before{
+    content:"";
+    position:absolute;
+    left:15px;top:50%;
+    width:13px;height:13px;
+    transform:translateY(-50%);
+    border:1.5px solid var(--ink-soft);
+    border-radius:50%;
+  }
+  .search-box::after{
+    content:"";
+    position:absolute;
+    left:25px;top:15px;
+    width:6px;height:1.5px;
+    background:var(--ink-soft);
+    transform:rotate(45deg);
+  }
+  .filter-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .filter-chip{
+    border:1px solid var(--line);
+    background:var(--paper);
+    padding:9px 15px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  .filter-chip.active{background:var(--deep);color:var(--sand);border-color:var(--deep);}
+  .filter-chip:hover:not(.active){border-color:var(--clay);color:var(--ink);}
+
+  .count-row{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    letter-spacing:0.04em;
+  }
+
+  .store-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .store-card{
+    background:var(--paper);
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:132px;
+  }
+  .store-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .store-name{font-family:'Fraunces',serif;font-size:17px;font-weight:600;}
+  .store-level{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--paper);
+    background:var(--clay);
+    padding:3px 7px;
+    border-radius:3px;
+    flex:0 0 auto;
+  }
+  .store-cat{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
+  .store-hours{font-size:12.5px;color:var(--ink-soft);margin-top:auto;}
+  .no-results{
+    padding:60px 20px;
+    text-align:center;
+    color:var(--ink-soft);
+    grid-column:1/-1;
+    background:var(--paper);
+    font-size:14px;
+  }
+
+  /* ---------- Dining ---------- */
+  .dining{padding:70px 0;background:var(--deep);color:var(--sand);}
+  .dining .eyebrow{color:var(--clay-soft);}
+  .dining h2{color:var(--sand);font-size:30px;margin-bottom:10px;}
+  .dining-sub{color:#C9D4CF;font-size:15px;max-width:52ch;margin-bottom:40px;}
+  .dining-scroll{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    padding-bottom:14px;
+    scrollbar-width:thin;
+  }
+  .dine-card{
+    flex:0 0 auto;
+    width:260px;
+  }
+  .dine-visual{
+    aspect-ratio:4/5;
+    background:linear-gradient(150deg,#2C4B44,#3C6357);
+    clip-path: path('M0,300 L0,95 C0,42 60,0 122.5,0 C185,0 245,42 245,95 L245,300 Z');
+    position:relative;
+    overflow:hidden;
+    margin-bottom:16px;
+  }
+  .dine-visual svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.55;}
+  .dine-name{font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin-bottom:4px;}
+  .dine-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--clay-soft);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+  .dine-hours{font-size:12.5px;color:#B9C4BF;}
+
+  /* ---------- Events ---------- */
+  .events{padding:78px 0;}
+  .events h2{font-size:30px;margin-bottom:40px;}
+  .event-row{
+    display:grid;
+    grid-template-columns:110px 1fr auto;
+    gap:24px;
+    align-items:center;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .event-row:last-child{border-bottom:1px solid var(--line);}
+  .event-date{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--clay);
+  }
+  .event-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:4px;}
+  .event-desc{font-size:14px;color:var(--ink-soft);max-width:58ch;}
+  .event-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit{padding:78px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  .visit h2{font-size:30px;margin-bottom:28px;}
+  .hours-table{width:100%;border-collapse:collapse;margin-bottom:36px;}
+  .hours-table tr{border-bottom:1px solid var(--line);}
+  .hours-table td{padding:12px 0;font-size:14.5px;}
+  .hours-table td:first-child{color:var(--ink-soft);}
+  .hours-table td:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+  .amenity-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;}
+  .amenity{display:flex;align-items:center;gap:10px;font-size:14px;}
+  .amenity .mk{width:7px;height:7px;background:var(--clay);border-radius:1px;flex:0 0 auto;}
+  .map-panel{
+    background:var(--sand);
+    border:1px solid var(--line);
+    position:relative;
+    min-height:340px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:26px;
+  }
+  .map-panel svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.5;}
+  .map-pin{
+    position:relative;z-index:2;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  }
+  .map-pin .pin-mark{
+    width:14px;height:14px;background:var(--clay);border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    box-shadow:0 0 0 5px rgba(193,96,46,0.15);
+  }
+  .map-address{position:relative;z-index:2;font-size:14px;line-height:1.6;color:var(--ink-soft);}
+  .map-address strong{color:var(--ink);font-family:'Fraunces',serif;font-size:17px;display:block;margin-bottom:6px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:64px 0 40px;background:var(--deep);color:var(--sand);}
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1.2fr;
+    gap:40px;
+    margin-bottom:48px;
+  }
+  .footer-brand .name{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:12px;}
+  .footer-brand p{font-size:13.5px;color:#B9C4BF;line-height:1.6;max-width:34ch;}
+  .footer-col h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--clay-soft);
+    margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:13.5px;
+    color:#D8E0DC;
+    text-decoration:none;
+    margin-bottom:10px;
+  }
+  .footer-col a:hover{color:var(--clay-soft);}
+  .newsletter-form{display:flex;gap:0;margin-top:6px;}
+  .newsletter-form input{
+    flex:1;
+    padding:11px 14px;
+    border:1px solid #3C5951;
+    background:#233F38;
+    color:var(--sand);
+    font-size:13px;
+    font-family:'Inter',sans-serif;
+  }
+  .newsletter-form input::placeholder{color:#8FA39C;}
+  .newsletter-form button{
+    background:var(--clay);
+    color:var(--paper);
+    border:none;
+    padding:0 18px;
+    font-size:13px;
+    font-weight:600;
+  }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:28px;
+    border-top:1px solid #34534B;
+    font-size:12.5px;
+    color:#8FA39C;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  @media (max-width:860px){
+    .wrap{padding:0 20px;}
+    .nav-inner{padding:16px 20px;}
+    nav.links{display:none;}
+    .nav-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .arch-visual{max-width:320px;margin:0 auto;}
+    .store-grid{grid-template-columns:1fr 1fr;}
+    .visit-grid{grid-template-columns:1fr;gap:44px;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+    .event-row{grid-template-columns:1fr;gap:8px;}
+    .event-tag{justify-self:flex-start;}
+  }
+  @media (max-width:560px){
+    .store-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .facts-strip{gap:24px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== defs for the arch/lattice motif, reused across the page ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="latticeStar" width="46" height="46" patternUnits="userSpaceOnUse">
+      <g stroke="#E4A379" stroke-width="1" fill="none" opacity="0.9">
+        <path d="M23 2 L34 12 L44 23 L34 34 L23 44 L12 34 L2 23 L12 12 Z"/>
+        <path d="M23 12 L30 18 L23 34 L16 18 Z"/>
+      </g>
+    </pattern>
+    <pattern id="latticeStarLight" width="46" height="46" patternUnits="userSpaceOnUse">
+      <g stroke="#AD8A4E" stroke-width="1" fill="none" opacity="0.8">
+        <path d="M23 2 L34 12 L44 23 L34 34 L23 44 L12 34 L2 23 L12 12 Z"/>
+        <path d="M23 12 L30 18 L23 34 L16 18 Z"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="name">Cham City Center</span>
+      <span class="sub">SOUQ &middot; ARCADE &middot; SQUARE</span>
+    </div>
+    <nav class="links">
+      <a href="#directory">Directory</a>
+      <a href="#dining">Dining</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="btn-directions" onclick="document.getElementById('visit').scrollIntoView()">Get Directions</button>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="arch-row" aria-hidden="true">
+  <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+    <rect width="800" height="26" fill="url(#archesTiny)"/>
+    <defs>
+      <pattern id="archesTiny" width="40" height="26" patternUnits="userSpaceOnUse">
+        <path d="M0,26 L0,13 C0,5 8,0 20,0 C32,0 40,5 40,13 L40,26" fill="none" stroke="#AD8A4E" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+  </svg>
+</div>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">The city's crossroads &mdash; est. district square</p>
+          <h1>Where the old<br><em>souq</em> meets the<br>new city.</h1>
+          <p class="lede">Three levels of shops, kitchens and courtyards built around the rhythm of an arcade &mdash; wide enough to wander, close enough to run into everyone you know.</p>
+          <div class="status-row">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking today's hours&hellip;</span>
+          </div>
+          <div class="hero-ctas">
+            <button class="btn-primary" onclick="document.getElementById('directory').scrollIntoView()">Browse the Directory</button>
+            <button class="btn-ghost" onclick="document.getElementById('events').scrollIntoView()">See What's On</button>
+          </div>
+        </div>
+        <div class="arch-visual">
+          <svg class="pattern" viewBox="0 0 350 420" preserveAspectRatio="xMidYMax slice">
+            <rect width="350" height="420" fill="url(#latticeStar)"/>
+          </svg>
+          <div class="caption">
+            <div class="num">180+</div>
+            <div class="lbl">Shops, kitchens &amp; studios</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts-strip">
+        <div class="fact"><span class="n">3</span><span class="l">Levels</span></div>
+        <div class="fact"><span class="n">180+</span><span class="l">Stores</span></div>
+        <div class="fact"><span class="n">24</span><span class="l">Kitchens &amp; cafés</span></div>
+        <div class="fact"><span class="n">2,400</span><span class="l">Parking spaces</span></div>
+        <div class="fact"><span class="n">7</span><span class="l">Days a week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY RIBBON ===== -->
+  <section class="ribbon-section">
+    <div class="wrap">
+      <div class="ribbon-head">
+        <h2>Shop by category</h2>
+      </div>
+      <div class="ribbon" id="ribbon"></div>
+    </div>
+  </section>
+
+  <!-- ===== DIRECTORY ===== -->
+  <section class="directory" id="directory">
+    <div class="wrap">
+      <div class="directory-head">
+        <div>
+          <h2>Store directory</h2>
+          <p class="directory-sub">Search by name or filter by category to find your way around before you arrive.</p>
+        </div>
+      </div>
+
+      <div class="directory-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search stores&hellip;" aria-label="Search stores">
+        </div>
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+
+      <p class="count-row mono" id="countRow"></p>
+
+      <div class="store-grid" id="storeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== DINING ===== -->
+  <section class="dining" id="dining">
+    <div class="wrap">
+      <p class="eyebrow">Level 2 &amp; the terrace</p>
+      <h2>Eat &amp; linger</h2>
+      <p class="dining-sub">From cardamom coffee at the counter to a slow dinner on the terrace &mdash; the food hall runs the full length of the arcade.</p>
+      <div class="dining-scroll" id="diningScroll"></div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTS ===== -->
+  <section class="events" id="events">
+    <div class="wrap">
+      <h2>Upcoming at the square</h2>
+      <div id="eventsList"></div>
+    </div>
+  </section>
+
+  <!-- ===== VISIT ===== -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div>
+          <h2>Plan your visit</h2>
+          <table class="hours-table">
+            <tr><td>Sunday &ndash; Thursday</td><td>10:00 &ndash; 22:00</td></tr>
+            <tr><td>Friday &ndash; Saturday</td><td>10:00 &ndash; 23:00</td></tr>
+            <tr><td>Public holidays</td><td>11:00 &ndash; 22:00</td></tr>
+          </table>
+          <div class="amenity-list">
+            <div class="amenity"><span class="mk"></span>Valet &amp; self-park</div>
+            <div class="amenity"><span class="mk"></span>Family lounge, Level 1</div>
+            <div class="amenity"><span class="mk"></span>Prayer rooms, all levels</div>
+            <div class="amenity"><span class="mk"></span>Personal shopping desk</div>
+            <div class="amenity"><span class="mk"></span>Stroller &amp; wheelchair loans</div>
+            <div class="amenity"><span class="mk"></span>Click &amp; collect counter</div>
+          </div>
+        </div>
+        <div class="map-panel">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="340" fill="url(#latticeStarLight)"/>
+          </svg>
+          <div class="map-pin">
+            <span class="pin-mark"></span>
+          </div>
+          <div class="map-address">
+            <strong>Cham City Center</strong>
+            12 Boulevard of the Four Winds<br>
+            Chamtown District, 3rd Ring Road<br>
+            Two minutes' walk from Four Winds Metro
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="arch-row" aria-hidden="true">
+  <svg viewBox="0 0 800 26" preserveAspectRatio="none">
+    <rect width="800" height="26" fill="url(#archesTiny)"/>
+  </svg>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">Cham City Center</div>
+        <p>An arcade built for the long afternoon &mdash; three levels of shops, kitchens and courtyards around the city's oldest crossroads.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#directory">Store directory</a>
+        <a href="#dining">Dining</a>
+        <a href="#events">Events</a>
+        <a href="#visit">Hours &amp; parking</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Gift cards</a>
+        <a href="#">Personal shopping</a>
+        <a href="#">Leasing enquiries</a>
+        <a href="#">Lost &amp; found</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in the loop</h4>
+        <div class="newsletter-form">
+          <input type="email" placeholder="you@email.com" aria-label="Email address">
+          <button type="button" onclick="this.previousElementSibling.value=''; this.textContent='Subscribed'; setTimeout(()=>{this.textContent='Join'},1800)">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Cham City Center. All rights reserved.</span>
+      <span class="mono">CHAMTOWN, DISTRICT 3</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------------- Data ----------------
+  const CATEGORIES = ["Fashion","Beauty","Electronics","Home & Living","Kids","Entertainment"];
+
+  const STORES = [
+    {name:"Norrin & Cole", cat:"Fashion", level:"L1", hours:"10:00–22:00"},
+    {name:"Halab Sport", cat:"Fashion", level:"G", hours:"10:00–22:00"},
+    {name:"Loom", cat:"Fashion", level:"L2", hours:"10:00–22:00"},
+    {name:"Marmar Kids", cat:"Kids", level:"L1", hours:"10:00–21:00"},
+    {name:"Little Almond", cat:"Kids", level:"L1", hours:"10:00–21:00"},
+    {name:"Story & Spool", cat:"Kids", level:"G", hours:"10:00–21:00"},
+    {name:"Nur Beauty Bar", cat:"Beauty", level:"G", hours:"10:00–22:00"},
+    {name:"Bloom Apothecary", cat:"Beauty", level:"G", hours:"10:00–22:00"},
+    {name:"The Barber's Bench", cat:"Beauty", level:"L1", hours:"10:00–21:00"},
+    {name:"Q Electronics", cat:"Electronics", level:"L2", hours:"10:00–22:00"},
+    {name:"Circuit & Sun", cat:"Electronics", level:"L2", hours:"10:00–22:00"},
+    {name:"Signal House", cat:"Electronics", level:"G", hours:"10:00–22:00"},
+    {name:"Foundry Home", cat:"Home & Living", level:"L1", hours:"10:00–21:00"},
+    {name:"Cedar & Vine", cat:"Home & Living", level:"L1", hours:"10:00–21:00"},
+    {name:"The Linen Room", cat:"Home & Living", level:"L1", hours:"10:00–21:00"},
+    {name:"Terracotta & Co.", cat:"Home & Living", level:"L2", hours:"10:00–21:00"},
+    {name:"Cham Cinema", cat:"Entertainment", level:"L3", hours:"10:00–23:30"},
+    {name:"Arcade Nine", cat:"Entertainment", level:"L3", hours:"10:00–23:00"},
+    {name:"Skate Court", cat:"Entertainment", level:"L3", hours:"10:00–22:00"},
+    {name:"The Reading Room", cat:"Entertainment", level:"L1", hours:"10:00–22:00"},
+    {name:"Iris Optical", cat:"Fashion", level:"G", hours:"10:00–21:00"},
+    {name:"Brass & Thread", cat:"Fashion", level:"L2", hours:"10:00–22:00"},
+    {name:"Sable Studio", cat:"Beauty", level:"L1", hours:"10:00–21:00"},
+    {name:"Pixel & Pine", cat:"Electronics", level:"L2", hours:"10:00–22:00"},
+  ];
+
+  const RESTAURANTS = [
+    {name:"Cardamom Coffee Co.", tag:"Coffee & pastry", hours:"08:00–22:00"},
+    {name:"The Brass Table", tag:"Levantine grill", hours:"12:00–23:00"},
+    {name:"Anise", tag:"Modern Mediterranean", hours:"12:00–23:00"},
+    {name:"Noon Bakery", tag:"Bakery & bread", hours:"07:00–21:00"},
+    {name:"Fig & Flame", tag:"Wood-fired kitchen", hours:"12:00–22:30"},
+    {name:"Saffron Room", tag:"Tea house", hours:"10:00–22:00"},
+  ];
+
+  const EVENTS = [
+    {date:"JUL 12", title:"Summer Night Market", tag:"Market", desc:"Sixty local makers set up through the arcade after dark, with live oud on the main stage from 8pm."},
+    {date:"JUL 19", title:"Kids Maker Weekend", tag:"Family", desc:"Drop-in workshops on Level 1 — pottery, printmaking and a scrap-fabric puppet stage."},
+    {date:"JUL 26", title:"Cham Cinema: Open Air", tag:"Film", desc:"A rooftop screening series kicks off on the terrace, weather permitting, doors at 8:30pm."},
+    {date:"AUG 02", title:"Live Oud Sessions", tag:"Music", desc:"A rotating lineup of local musicians plays the courtyard every Friday evening through August."},
+  ];
+
+  // ---------------- Render: category ribbon ----------------
+  const ribbon = document.getElementById('ribbon');
+  CATEGORIES.forEach(cat=>{
+    const el = document.createElement('button');
+    el.className = 'chip';
+    el.innerHTML = `<span class="dot"></span>${cat}`;
+    el.onclick = () => { setFilter(cat); document.getElementById('directory').scrollIntoView(); };
+    ribbon.appendChild(el);
+  });
+
+  // ---------------- Render: filter chips ----------------
+  const filterChips = document.getElementById('filterChips');
+  let activeFilter = "All";
+  let searchTerm = "";
+
+  function buildChips(){
+    filterChips.innerHTML = "";
+    ["All", ...CATEGORIES].forEach(cat=>{
+      const btn = document.createElement('button');
+      btn.className = 'filter-chip' + (cat === activeFilter ? ' active' : '');
+      btn.textContent = cat;
+      btn.onclick = () => setFilter(cat);
+      filterChips.appendChild(btn);
+    });
+  }
+
+  function setFilter(cat){
+    activeFilter = cat;
+    buildChips();
+    renderStores();
+  }
+
+  // ---------------- Render: store grid ----------------
+  const storeGrid = document.getElementById('storeGrid');
+  const countRow = document.getElementById('countRow');
+
+  function renderStores(){
+    const filtered = STORES.filter(s=>{
+      const matchesCat = activeFilter === "All" || s.cat === activeFilter;
+      const matchesSearch = s.name.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesCat && matchesSearch;
+    });
+
+    countRow.textContent = `SHOWING ${filtered.length} OF ${STORES.length} STORES`;
+    storeGrid.innerHTML = "";
+
+    if(filtered.length === 0){
+      storeGrid.innerHTML = `<div class="no-results">No stores match "${searchTerm}". Try another search or clear the filter.</div>`;
+      return;
+    }
+
+    filtered.forEach(s=>{
+      const card = document.createElement('div');
+      card.className = 'store-card';
+      card.innerHTML = `
+        <div class="store-top">
+          <span class="store-name">${s.name}</span>
+          <span class="store-level mono">${s.level}</span>
+        </div>
+        <span class="store-cat">${s.cat.toUpperCase()}</span>
+        <span class="store-hours">${s.hours}</span>
+      `;
+      storeGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById('searchInput').addEventListener('input', (e)=>{
+    searchTerm = e.target.value;
+    renderStores();
+  });
+
+  buildChips();
+  renderStores();
+
+  // ---------------- Render: dining ----------------
+  const diningScroll = document.getElementById('diningScroll');
+  RESTAURANTS.forEach(r=>{
+    const card = document.createElement('div');
+    card.className = 'dine-card';
+    card.innerHTML = `
+      <div class="dine-visual">
+        <svg viewBox="0 0 245 300" preserveAspectRatio="xMidYMax slice"><rect width="245" height="300" fill="url(#latticeStar)"/></svg>
+      </div>
+      <div class="dine-name">${r.name}</div>
+      <div class="dine-tag">${r.tag}</div>
+      <div class="dine-hours">${r.hours}</div>
+    `;
+    diningScroll.appendChild(card);
+  });
+
+  // ---------------- Render: events ----------------
+  const eventsList = document.getElementById('eventsList');
+  EVENTS.forEach(ev=>{
+    const row = document.createElement('div');
+    row.className = 'event-row';
+    row.innerHTML = `
+      <div class="event-date mono">${ev.date}</div>
+      <div>
+        <div class="event-title">${ev.title}</div>
+        <div class="event-desc">${ev.desc}</div>
+      </div>
+      <div class="event-tag">${ev.tag}</div>
+    `;
+    eventsList.appendChild(row);
+  });
+
+  // ---------------- Open now logic ----------------
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay(); // 0 Sun ... 6 Sat
+    const hour = now.getHours() + now.getMinutes()/60;
+    const isWeekend = (day === 5 || day === 6); // Fri, Sat
+    const closeHour = isWeekend ? 23 : 22;
+    const openHour = 10;
+
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+
+    if(hour >= openHour && hour < closeHour){
+      dot.classList.remove('closed');
+      const remaining = closeHour - hour;
+      text.textContent = `Open now · closes ${closeHour}:00`;
+    } else {
+      dot.classList.add('closed');
+      text.textContent = hour < openHour
+        ? `Closed · opens today at ${openHour}:00`
+        : `Closed · opens tomorrow at ${openHour}:00`;
+    }
+  }
+  updateStatus();
+</script>
+
+</body>
+</html>
